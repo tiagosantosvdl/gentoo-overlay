@@ -33,7 +33,7 @@ EXTENSIONS = {
         "Show temperatures and fan speeds in the panel (modified version of Freon)",
         "freon@UshakovVasilii_Github.yahoo.com", "GPL-2 OFL-1.1", ["sys-apps/lm-sensors"]),
     "notification-configurator": (
-        "Place, filter and style notifications (modified version of Notification Configurator)",
+        "Place and filter notifications (modified version of Notification Configurator)",
         "notification-configurator@exposedcat", "GPL-3+", []),
     "topbar-weather": (
         "Show the weather next to the clock (modified version of Topbar Weather)",

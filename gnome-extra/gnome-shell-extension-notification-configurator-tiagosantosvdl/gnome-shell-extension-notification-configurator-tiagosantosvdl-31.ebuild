@@ -7,7 +7,7 @@ EAPI=8
 
 MY_UUID="notification-configurator@tiagosantosvdl.github.io"
 
-DESCRIPTION="Place, filter and style notifications (modified version of Notification Configurator)"
+DESCRIPTION="Place and filter notifications (modified version of Notification Configurator)"
 HOMEPAGE="https://github.com/tiagosantosvdl/gnome-shell-extension-notification-configurator"
 SRC_URI="https://github.com/tiagosantosvdl/gnome-shell-extension-notification-configurator/releases/download/v${PV}/${PN}_${PV}.zip"
 S="${WORKDIR}"

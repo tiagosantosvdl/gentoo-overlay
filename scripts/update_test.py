@@ -8,8 +8,7 @@ import zipfile
 from pathlib import Path
 from unittest import mock
 
-ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("update", ROOT / "scripts/update.py")
+spec = importlib.util.spec_from_file_location("update", Path(__file__).with_name("update.py"))
 script = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(script)
 
@@ -65,6 +64,9 @@ class Update(unittest.TestCase):
             "notification-configurator", "topbar-weather")}
         self.assertEqual({str(Path(path).parent) for path in self.files()}, names)
         self.assertEqual(len(self.files()), 24)
+
+    def test_descriptions_fit_gentoos_limit(self):
+        self.assertEqual([name for name, details in script.EXTENSIONS.items() if len(details[0]) > 80], [])
 
     def test_ebuild(self):
         script.update(self.root, self.github)

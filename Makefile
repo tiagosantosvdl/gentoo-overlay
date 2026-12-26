@@ -5,4 +5,4 @@ update:
 	python3 -B scripts/update.py
 
 test:
-	python3 -B -m unittest discover -s tests -p '*_test.py'
+	python3 -B -m unittest discover -s scripts -p '*_test.py'

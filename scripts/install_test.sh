@@ -1,5 +1,6 @@
 #!/bin/bash
-# Installs all packages in a throwaway Gentoo container, without GNOME, and compares them with the releases.
+# In a throwaway Gentoo container: looks up the dependencies of all packages, installs the packages without them
+# and compares the files with the releases.
 # Run by .github/workflows/check.yml with the repository mounted at /overlay.
 set -euo pipefail
 
@@ -14,10 +15,24 @@ eselect profile set default/linux/amd64/23.0/desktop/gnome/systemd
 mapfile -t packages < <(cd /overlay && printf '%s\n' gnome-extra/*)
 
 echo "== Dependencies"
-for package in "${packages[@]}"; do
-	emerge --pretend --quiet "$package" > /tmp/plan || { cat /tmp/plan; exit 1; }
-	grep -E "gnome-base/gnome-shell-[0-9]|$package" /tmp/plan
-done
+# Each must have a version that a stable system accepts.
+python3 - "${packages[@]}" <<'E'
+import sys
+import portage
+
+tree = portage.db[portage.root]["porttree"].dbapi
+complete = True
+for package in sys.argv[1:]:
+    ebuild = portage.best(tree.match(package))
+    found = {}
+    for word in " ".join(tree.aux_get(ebuild, ["RDEPEND", "BDEPEND"])).split():
+        name = portage.dep.Atom(word).cp
+        versions = set(tree.match(word))
+        found[name] = found.get(name, versions) & versions
+    print(ebuild, *(portage.best(list(versions)) or f"MISSING:{name}" for name, versions in found.items()))
+    complete = complete and all(found.values())
+sys.exit(not complete)
+E
 
 echo "== Installation"
 emerge --quiet --oneshot app-arch/unzip
