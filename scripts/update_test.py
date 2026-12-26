@@ -2,12 +2,14 @@ import hashlib
 import importlib.util
 import io
 import json
+import re
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
 from unittest import mock
 
+ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("update", Path(__file__).with_name("update.py"))
 script = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(script)
@@ -76,7 +78,7 @@ class Update(unittest.TestCase):
                 'HOMEPAGE="https://github.com/tiagosantosvdl/gnome-shell-extension-freon"',
                 'LICENSE="GPL-2 OFL-1.1"',
                 "\t>=gnome-base/gnome-shell-46",
-                "\t<gnome-base/gnome-shell-49",
+                "\t<gnome-base/gnome-shell-49_alpha",
                 "\tsys-apps/lm-sensors",
                 'S="${WORKDIR}"',
                 "src_install() {",
@@ -152,6 +154,19 @@ class Update(unittest.TestCase):
                     script.update(self.root, github)
                 script.update(self.root, github)
                 self.assertEqual(self.files(), expected)
+
+
+class Readme(unittest.TestCase):
+    def test_the_table_agrees_with_the_ebuilds(self):
+        table = re.findall(r"^\| \[(\S+?)\].*\| (\d+)–(\d+) \|$", (ROOT / "README.md").read_text(), re.MULTILINE)
+        ebuilds = []
+        for path in sorted((ROOT / "gnome-extra").glob("*/*.ebuild")):
+            text = path.read_text()
+            first = re.search(r">=gnome-base/gnome-shell-(\d+)", text)[1]
+            after = re.search(r"<gnome-base/gnome-shell-(\d+)", text)[1]
+            ebuilds.append((path.parent.name, first, str(int(after) - 1)))
+        self.assertEqual(sorted(table), ebuilds)
+        self.assertEqual(len(table), 8)
 
 
 if __name__ == "__main__":

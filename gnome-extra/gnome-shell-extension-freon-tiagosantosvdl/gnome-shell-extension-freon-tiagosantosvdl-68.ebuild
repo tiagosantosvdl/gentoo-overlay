@@ -18,7 +18,7 @@ KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	>=gnome-base/gnome-shell-45
-	<gnome-base/gnome-shell-52
+	<gnome-base/gnome-shell-52_alpha
 	sys-apps/lm-sensors
 "
 BDEPEND="app-arch/unzip"

@@ -12,13 +12,13 @@ HOMEPAGE="https://github.com/tiagosantosvdl/gnome-shell-extension-arcmenu"
 SRC_URI="https://github.com/tiagosantosvdl/gnome-shell-extension-arcmenu/releases/download/v${PV}/${PN}_${PV}.zip"
 S="${WORKDIR}"
 
-LICENSE="GPL-2+ GPL-3 CC-BY-SA-4.0"
+LICENSE="GPL-2+ GPL-3 CC-BY-4.0 CC-BY-SA-4.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	>=gnome-base/gnome-shell-45
-	<gnome-base/gnome-shell-52
+	<gnome-base/gnome-shell-52_alpha
 	gnome-base/gnome-menus:3[introspection]
 "
 BDEPEND="app-arch/unzip"

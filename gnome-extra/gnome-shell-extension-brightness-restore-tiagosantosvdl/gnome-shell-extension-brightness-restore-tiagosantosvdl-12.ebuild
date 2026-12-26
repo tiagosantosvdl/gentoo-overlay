@@ -18,7 +18,7 @@ KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	>=gnome-base/gnome-shell-45
-	<gnome-base/gnome-shell-51
+	<gnome-base/gnome-shell-51_alpha
 "
 BDEPEND="app-arch/unzip"
 

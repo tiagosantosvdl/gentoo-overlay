@@ -16,7 +16,7 @@ MAINTAINER = ("Tiago Santos", "7319608+tiagosantosvdl@users.noreply.github.com")
 EXTENSIONS = {
     "arcmenu": (
         "Application menu for GNOME Shell (modified version of ArcMenu)",
-        "arcmenu@arcmenu.com", "GPL-2+ GPL-3 CC-BY-SA-4.0", ["gnome-base/gnome-menus:3[introspection]"]),
+        "arcmenu@arcmenu.com", "GPL-2+ GPL-3 CC-BY-4.0 CC-BY-SA-4.0", ["gnome-base/gnome-menus:3[introspection]"]),
     "brightness-restore": (
         "Restore the brightness of each monitor (modified version of Brightness Restore)",
         "brightness-restore@DarkPhilosophy", "GPL-3+", []),
@@ -131,7 +131,8 @@ def package(name, fetch):
     if shells != list(range(shells[0], shells[-1] + 1)):
         raise Stop(f"{name}: the GNOME Shell versions have a gap: {shells}")
 
-    depends = [f">=gnome-base/gnome-shell-{shells[0]}", f"<gnome-base/gnome-shell-{shells[-1] + 1}", *dependencies]
+    # Before the first test version of the next GNOME Shell.
+    depends = [f">=gnome-base/gnome-shell-{shells[0]}", f"<gnome-base/gnome-shell-{shells[-1] + 1}_alpha", *dependencies]
     folder = Path("gnome-extra") / package_name
     return folder, {
         f"{package_name}-{version}.ebuild": EBUILD.format(
