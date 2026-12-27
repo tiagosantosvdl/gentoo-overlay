@@ -37,7 +37,7 @@ EXTENSIONS = {
         "notification-configurator@exposedcat", "GPL-3+", []),
     "topbar-weather": (
         "Show the weather next to the clock (modified version of Topbar Weather)",
-        "topbar-weather@datamares.netlify.app", "GPL-3+", ["gnome-extra/gnome-weather"]),
+        "topbar-weather@datamares.netlify.app", "GPL-3+", ["dev-libs/libgweather:4[introspection]"]),
 }
 
 EBUILD = """\

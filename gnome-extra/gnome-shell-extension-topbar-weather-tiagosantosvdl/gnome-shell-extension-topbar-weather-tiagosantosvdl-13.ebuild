@@ -19,7 +19,7 @@ KEYWORDS="~amd64 ~arm64"
 RDEPEND="
 	>=gnome-base/gnome-shell-46
 	<gnome-base/gnome-shell-52_alpha
-	gnome-extra/gnome-weather
+	dev-libs/libgweather:4[introspection]
 "
 BDEPEND="app-arch/unzip"
 
